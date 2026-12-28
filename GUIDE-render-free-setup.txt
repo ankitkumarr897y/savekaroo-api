@@ -1,0 +1,39 @@
+SaveKaroo Backend — Render Free Par Temporary Setup
+===================================================
+Backend ka naam: Render (render.com)
+Kaam: temporary free test ke liye. Asli bada kaam Oracle free
+ya Hetzner server par hoga, code wahi chalega.
+
+RENDER FREE KI SACHHAI
+----------------------
+- Paisa: Rs 0, card nahi lagta
+- 15 minute koi na aaye to server so jata hai, pehle visitor
+  ko lagbhag 1 minute jagna padega
+- Mahine me sirf 5 GB data free — matlab lagbhag 30-50 chhote
+  video. Uske baad mahine ke ant tak band
+- Power kam hai (0.1 CPU, 512 MB RAM), bade video slow honge
+- Isliye ye sirf TEST ke liye hai, hamesha ke liye nahi
+
+SETUP — STEP BY STEP (tumhe sirf account banana hai)
+---------------------------------------------------
+1) github.com par login karo (tumhara purana account).
+2) New repository banao, naam: savekaroo-api
+   Public rakho, README mat banao.
+3) Is pack ki saari file us repo me upload karo:
+   Dockerfile, render.yaml, requirements.txt, app/main.py
+   (app folder ke andar main.py — folder wala structure rakho)
+4) render.com kholo, "Get Started" -> GitHub se sign up/login.
+5) Render dashboard me: New + -> Web Service
+6) savekaroo-api repo chuno.
+7) Naam: savekaroo-api | Plan: Free | Baaki sab jaisa hai waisa.
+8) "Deploy Web Service" dabao. 3-5 minute lagega.
+9) Upar ek address milega, jaise:
+   https://savekaroo-api.onrender.com
+10) Wo address mujhe bhej do. Mai website ko backend se jod
+    kar naya pack dunga, phir asli download test karenge.
+
+DHYAN
+-----
+- Password kisi ko mat bhejna, mujhe bhi nahi.
+- Render par card mat lagana, free wala hi rakhna hai.
+- Kuch atke to screenshot bhej dena, wahi se bata dunga.
