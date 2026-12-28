@@ -71,6 +71,7 @@ def base_opts():
         "quiet": True, "no_warnings": True, "noplaylist": True,
         "socket_timeout": 30, "retries": 2,
         "max_filesize": MAX_FILESIZE,
+        "extractor_args": {"youtube": {"player_client": ["android_vr", "tv", "web_safari", "web"]}},
     }
 
 @app.get("/")
@@ -93,8 +94,9 @@ async def info(request: Request):
     try:
         with yt_dlp.YoutubeDL(base_opts()) as ydl:
             data = ydl.extract_info(url, download=False)
-    except Exception:
-        return JSONResponse({"error": "Is link se video nahi mila. Video public hai ya nahi, check karo. Kuch platform server ko block bhi kar dete hain."}, status_code=422)
+    except Exception as e:
+        detail = str(e)[:300]
+        return JSONResponse({"error": "Is link se video nahi mila. Video public hai ya nahi, check karo. Kuch platform server ko block bhi kar dete hain.", "detail": detail}, status_code=422)
     duration = data.get("duration") or 0
     if duration and duration > MAX_DURATION:
         return JSONResponse({"error": "Video 25 minute se bada hai. Chhota video try karo."}, status_code=422)
